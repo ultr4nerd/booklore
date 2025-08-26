@@ -1,0 +1,8 @@
+# MariaDB Development Environment Variables
+PUID=1000
+PGID=1000
+TZ=America/Mexico_City
+MYSQL_ROOT_PASSWORD=dev_root_password_123
+MYSQL_DATABASE=booklore
+MYSQL_USER=booklore
+MYSQL_PASSWORD=dev_password_123

@@ -1,0 +1,38 @@
+# Booklore data directories
+data/
+books/
+bookdrop/
+mariadb-config/
+
+# Production environment files (contain sensitive passwords)
+.envs/.prod/
+
+# Database backups
+backup_*.sql
+
+# Docker volumes
+volumes/
+
+# Logs
+*.log
+logs/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,44 @@
+services:
+  booklore:
+    image: booklore/booklore:latest
+    container_name: booklore
+    env_file:
+      - .envs/${ENVIRONMENT:-.dev}/.booklore
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    ports:
+      - "6060:6060"
+    volumes:
+      - ./data:/app/data
+      - ./books:/books
+      - ./bookdrop:/bookdrop
+    restart: unless-stopped
+    networks:
+      - booklore-network
+
+  mariadb:
+    image: lscr.io/linuxserver/mariadb:11.4.5
+    container_name: booklore-mariadb
+    env_file:
+      - .envs/${ENVIRONMENT:-.dev}/.mariadb
+    volumes:
+      - ./mariadb-config:/config
+      - mariadb-data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - booklore-network
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mariadb-data:
+    driver: local
+
+networks:
+  booklore-network:
+    driver: bridge

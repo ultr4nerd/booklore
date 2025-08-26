@@ -1,0 +1,8 @@
+# Booklore Development Environment Variables
+PUID=1000
+PGID=1000
+TZ=America/Mexico_City
+DATABASE_URL=jdbc:mariadb://mariadb:3306/booklore
+DATABASE_USERNAME=booklore
+DATABASE_PASSWORD=dev_password_123
+SWAGGER_ENABLED=true
